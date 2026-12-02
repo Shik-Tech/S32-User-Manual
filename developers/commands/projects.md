@@ -20,12 +20,12 @@ s32 --loopback push /tmp/p1.s32p --volume sd
 | `active` | The project you are playing, and whether it has unsaved changes |
 | `storage` | Projects, capacity and free space per volume, in bytes, and the running job |
 | `pull VOLUME UID FILE.s32p [--force]` | Copies a project to a file and checks it. A damaged copy is not written. An existing file is not replaced unless you add `--force` |
-| `push FILE.s32p [--volume internal\|sd] [--activate]` | Stores the file as a new project (default `internal`). `--activate` also loads it |
-| `project create VOLUME NAME [--seed empty\|daw]` | New project |
+| `push FILE.s32p [--volume internal\|sd] [--activate]` | Stores the file as a new project (default `internal`). `--activate` also loads it. If the project needs more memory than the S32 has, it is still stored but not opened: the command says `not opened: project too big for the S32's memory` and exits 4 |
+| `project create VOLUME NAME [--seed empty\|daw]` | New project. `NoSpace` with room left on the volume means the S32's memory is full: nothing is changed |
 | `project delete VOLUME UID` | |
 | `project rename VOLUME UID NAME` | |
 | `project duplicate VOLUME UID NAME [--to internal\|sd]` | Copies a project. `--to` puts the copy on the other volume. `job HANDLE` then prints the copy's volume and uid |
-| `project load VOLUME UID` | Replaces the project you are playing |
+| `project load VOLUME UID` | Replaces the project you are playing. It waits until the project is open. A project that needs more memory than the S32 has is refused (`NoSpace`): the project you are playing stays open and nothing is changed |
 | `project save [--wait]` | Saves the project you are playing in place. `--wait` returns once it is stored and prints `elapsed_ms` |
 | `project save-as VOLUME NAME [--activate] [--wait]` | Saves the project you are playing, unsaved changes included, as a new project |
 

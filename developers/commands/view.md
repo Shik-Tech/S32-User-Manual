@@ -14,8 +14,8 @@ s32 --loopback watch 2000
 | Command | What it does |
 |---------|--------------|
 | `view state` | The screen, highlighted row, Back depth and context (rack, device, knob, macro, bank) |
-| `view nav MENU [RACK [DEVICE]] [index=N\|row=N\|step=N [field=NAME]\|layer=N]` | Opens a screen. `RACK` (`1`–`8`) and `DEVICE` (`1`–`10`) pick the rack and device it shows, or `none`. `index=N` highlights row `N` (from `1`); on a Step Seq or Euclid, `row=N` opens its **SETTINGS** row, `step=N` a Step Seq step and `layer=N` a Euclid layer (one target key per line). `step=N field=NAME` opens that step's parameters with `NAME` highlighted |
-| `view index N` | Moves the highlight to row `N` (from `1`) |
+| `view nav MENU [RACK [DEVICE]] [part=NAME] [pot=N] [macro=N] [lfo=N] [index=N\|row=N\|step=N [field=NAME]\|layer=N]` | Opens a screen. `RACK` (`1`–`8`) and `DEVICE` (`1`–`10`) pick the rack and device it shows, or `none`. `index=N` highlights row `N` (from `1`); on a Step Seq or Euclid, `row=N` opens its **SETTINGS** row, `step=N` a Step Seq step and `layer=N` a Euclid layer (one target key per line). `step=N field=NAME` opens that step's parameters with `NAME` highlighted. `part=NAME` picks the bank (`knobs`, `lfos`, `rack1`…`rack8`), `pot=N` the knob (`1`–`32`), `macro=N` the macro (`1`–`4`) and `lfo=N` the LFO (`1`–`16`) |
+| `view index N` | Moves the highlight to row `N` (from `1`); what a row is depends on the screen (see below) |
 | `view back` | Like pressing **Back** once |
 
 `view nav` replaces the current screen without adding a Back step. Back from there goes to Perform. A row number past the end is an error and the screen stays.
@@ -37,11 +37,32 @@ s32 --loopback view nav device-params 1 2 step=4 field=note
 
 Screens `view nav` opens:
 
-`perform`, `main`, `settings`, `project-settings`, `clock`, `midi-settings`, `global-channel`, `middle-c`, `encoder-button`, `racks`, `devices`, `device`, `device-params`, `lfos`, `s32-lfo`, `projects`, `project-list`, `project-racks`, `snapshots`, `snapshot-parts`, `snapshot-racks`, `usb`
+`perform`, `main`, `settings`, `project-settings`, `clock`, `midi-settings`, `global-channel`, `middle-c`, `encoder-button`, `racks`, `devices`, `device`, `device-params`, `lfos`, `s32-lfo`, `projects`, `project-list`, `project-racks`, `snapshots`, `snapshot-parts`, `snapshot-racks`, `usb`, `macro`, `firmware`, `storage`, `snapshot-bank`, `snapshot-lane` (also `arrange`)
 
-`snapshots` and `snapshot-parts` both open the SNAPSHOTS hub (KNOBS / RACKS / LFOS). The 4×8 bank screen (`snapshot-bank`) is not a public view.
+`snapshots` and `snapshot-parts` both open the SNAPSHOTS hub (KNOBS / RACKS / LFOS).
 
-Other screens (Arrange, editors, text entry) stay on the panel. Rename, add devices or load projects with their own commands (`rack rename`, `device add`, `project load`, …).
+```bash
+s32 --loopback view nav snapshot-bank part=rack3 index=5
+s32 --loopback view nav snapshot-bank part=knobs index=12
+s32 --loopback view nav arrange part=rack2 index=9
+s32 --loopback view nav macro pot=3 macro=2
+s32 --loopback view nav firmware index=2
+s32 --loopback view nav perform pot=6
+s32 --loopback view nav s32-lfo lfo=5 index=3
+```
+
+- `snapshot-bank part=NAME [index=N]` opens that bank on its pads, with slot `N` highlighted (from `1`, default `1`). `part=` is required. `part=knobs` is the Perform screen with the knobs 4×8 grid over it, the same as **Main Menu → SNAPSHOTS → KNOBS**. The bank then works as it does after the panel door.
+- `arrange [part=NAME] [index=N]` opens ARRANGE on its SONG tab with the cursor on row `N` (default `1`). With no `part=` the column is `K`. A row past the project's **LENGTH** is an error. `view state` keeps printing `snapshot-lane`.
+- `macro pot=N macro=M` opens knob `N`'s macro `M` grid with the cursor on the first card. Both keys are required and nothing is changed.
+- `firmware` and `storage` open the Settings screens read-only. Updating, formatting and compacting stay on the panel.
+- `perform pot=N` shows knob `N` (use `pot=` or `index=`, not both). `view index N` on Perform does the same, except while the knobs 4×8 grid is open, where it is an error and nothing moves.
+- `lfo=N` picks the LFO on `s32-lfo`. It works on firmware 1.1.5 too.
+
+A key the screen does not take, or a missing required key, is a usage error and nothing is sent. `view index N` counts rows from `1` on every screen: Perform is the knob, a bank is the slot (or the settings row on its pencil tab, `1`–`3`), ARRANGE is the song row (or the settings row on its pencil tab, `1`–`7`). Past the end it is an error and the screen stays.
+
+The bank, ARRANGE, macro, firmware and storage screens need firmware 1.1.6 or later. An older S32 answers `this S32 cannot open snapshot-bank over USB (firmware 1.1.6 or later)` and exits `4`.
+
+Other screens (editors, text entry, the add-device list) stay on the panel. Rename, add devices or load projects with their own commands (`rack rename`, `device add`, `project load`, …).
 
 ## Screen
 

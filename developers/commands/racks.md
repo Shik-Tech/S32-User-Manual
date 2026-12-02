@@ -38,7 +38,7 @@ s32> rack set 2 bypass=on
 | `device host-device RACK DEV` | Which USB Host device a MIDI IN or MIDI OUT uses: `ALL` or a device name |
 | `device host-device RACK DEV host=all\|N\|NAME` | Picks ALL, or a device from `host-device list` by number or name. The name runs to the end of the line, so it can hold spaces |
 
-An empty rack takes **MIDI IN** or **CLOCK** first. A device that can't go there, or a full rack, answers `BadRequest`. `NoSpace` means the S32 has no room for another device. Loading a project keeps every device: a rack with its MIDI IN or CLOCK lower down opens with that start device first, the other devices in the same order, and MIDI OUT last.
+An empty rack takes **MIDI IN** or **CLOCK** first. A device that can't go there, or a full rack, answers `BadRequest`. `NoSpace` means the S32's memory is full: `device add` and `rack duplicate` change nothing and say what to do (remove a device or rack, then try again). Loading a project keeps every device: a rack with its MIDI IN or CLOCK lower down opens with that start device first, the other devices in the same order, and MIDI OUT last.
 
 `PARAM` is a parameter name (`bypass`, `mode`, `rate`, `gate`, `clock-division`, `port`, `host-device`, …) or its number from `schema`, not the row on the screen.
 

@@ -1,10 +1,15 @@
 {
-  "latest": "1.1.5",
+  "latest": "1.1.6",
   "versions": [
     {
-      "version": "1.1.5",
-      "label": "1.1.5 (latest)",
+      "version": "1.1.6",
+      "label": "1.1.6 (latest)",
       "path": "/"
+    },
+    {
+      "version": "1.1.5",
+      "label": "1.1.5",
+      "path": "/versions/v1.1.5/"
     },
     {
       "version": "1.1.4",
@@ -43,12 +48,17 @@
     }
   ],
   "cli": {
-    "latest": "2.1.0",
+    "latest": "2.2.0",
     "versions": [
       {
-        "version": "2.1.0",
-        "label": "2.1.0 (latest)",
+        "version": "2.2.0",
+        "label": "2.2.0 (latest)",
         "path": "/"
+      },
+      {
+        "version": "2.1.0",
+        "label": "2.1.0",
+        "path": "/versions/cli/v2.1.0/"
       },
       {
         "version": "2.0.1",

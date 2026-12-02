@@ -1,6 +1,6 @@
 # Install
 
-s32 **2.1.0** speaks protocol 5. One line installs it; no download page, and no `sudo` for the CLI itself.
+s32 **2.2.0** speaks protocol 5. One line installs it; no download page, and no `sudo` for the CLI itself.
 
 ## macOS
 
