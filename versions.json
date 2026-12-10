@@ -1,10 +1,15 @@
 {
-  "latest": "1.1.7",
+  "latest": "1.1.8",
   "versions": [
     {
-      "version": "1.1.7",
-      "label": "1.1.7 (latest)",
+      "version": "1.1.8",
+      "label": "1.1.8 (latest)",
       "path": "/"
+    },
+    {
+      "version": "1.1.7",
+      "label": "1.1.7",
+      "path": "/versions/v1.1.7/"
     },
     {
       "version": "1.1.6",
