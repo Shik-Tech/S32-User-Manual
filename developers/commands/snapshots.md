@@ -45,7 +45,7 @@ Each macro, each whole LFO and each whole device has an IN SNAPSHOT switch. So d
 
 ## Morph
 
-`snapshot morph get PART`, `snapshot morph set PART amount=N` and `snapshot morph clear PART` fade live toward the active slot. `amount=` runs `0`–`16383`. Above `0` it starts from what is playing now. `0` ends a running morph. `clear` drops it. While a recall fade is running the answer is `Busy`. See [Morph](/snapshots/morph).
+`snapshot morph get PART`, `snapshot morph set PART amount=N` and `snapshot morph clear PART` fade live toward the active slot. `amount=` runs `0`–`16383`. Above `0` it starts from what is playing now. `0` ends a running morph. `clear` drops it. Each bank has its own morph, and several can run at once. While a bank glides, `set` moves that glide: below `16383` it stays at that amount, `16383` lands the pad, `0` goes back to the sound the glide started from. See [Morph](/snapshots/morph).
 
 In a fresh `s32 --loopback repl`:
 

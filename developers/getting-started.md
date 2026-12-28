@@ -1,6 +1,6 @@
 # Install
 
-s32 **2.2.0** speaks protocol 5. One line installs it; no download page, and no `sudo` for the CLI itself.
+s32 **2.3.0** speaks protocol 5. One line installs it; no download page, and no `sudo` for the CLI itself.
 
 ## macOS
 
@@ -8,7 +8,7 @@ s32 **2.2.0** speaks protocol 5. One line installs it; no download page, and no 
 curl --proto '=https' --tlsv1.2 -fsSL https://github.com/Shik-Tech/S32-CLI/releases/latest/download/install.sh | sh
 ```
 
-The script picks the right build (Apple Silicon or Intel), checks the download against `SHA256SUMS` from the same release, and installs `s32` into `~/.local/bin`. libusb is built in; there is nothing else to install.
+The script picks the right build (Apple Silicon or Intel), checks the download against `SHA256SUMS` from the same release, and installs `s32` into `~/.local/bin`. It needs macOS 11 or newer. libusb is built in; there is nothing else to install. The script keeps libusb's license in `~/.local/share/s32` (or in `$XDG_DATA_HOME/s32` when that variable is set).
 
 ## Linux
 
@@ -52,7 +52,7 @@ The single quotes matter: they stop the calling shell (PowerShell 7, Git Bash, a
 powershell -NoProfile -Command "irm https://github.com/Shik-Tech/S32-CLI/releases/latest/download/install.ps1 | iex; exit $LASTEXITCODE"
 ```
 
-The script installs `s32.exe` and its DLLs into `%LOCALAPPDATA%\Programs\s32` and adds that folder to your user `PATH` (no administrator needed). Open a new terminal, or use the same window, and run `s32 --version`. If `s32.exe` is running, close it and run the line again.
+The script installs `s32.exe`, `libusb-1.0.dll` and their license files into `%LOCALAPPDATA%\Programs\s32` and adds that folder to your user `PATH` (no administrator needed). Open a new terminal, or use the same window, and run `s32 --version`. If `s32.exe` is running, close it and run the line again.
 
 ## PATH, upgrade and versions
 
@@ -60,7 +60,7 @@ The script installs `s32.exe` and its DLLs into `%LOCALAPPDATA%\Programs\s32` an
 - Run the same line again to upgrade. It prints `s32 <old> -> <new> installed in <folder>`, or `s32 <version> reinstalled` when you already have the latest.
 - To install a specific version, set `S32_VERSION` (`S32_VERSION=1.3.45` before `sh`, or `sh -s -- --version 1.3.45` after the pipe; on Windows `$env:S32_VERSION='1.3.45'` before the line). A pin may go back to an older release.
 - `S32_INSTALL_DIR` changes the install folder. On Windows it must be a full path and a folder that holds nothing else: the installer replaces the whole folder, so it stops with `has other files` instead of touching a folder that has files of yours.
-- Supported: macOS (Apple Silicon and Intel), Linux x86_64, Windows x64. On anything else the script stops with a link to the manual install below.
+- Supported: macOS 11 or newer (Apple Silicon and Intel), Linux x86_64, Windows x64. On anything else the script stops with a link to the manual install below.
 
 Each script is a release asset with its SHA-256 listed in `SHA256SUMS`: download it and read it first if you prefer.
 
@@ -68,7 +68,7 @@ Each script is a release asset with its SHA-256 listed in `SHA256SUMS`: download
 
 Download the archive for your machine from [S32-CLI Releases](https://github.com/Shik-Tech/S32-CLI/releases).
 
-macOS: `s32-*-darwin-arm64.tar.gz` (Apple Silicon) or `s32-*-darwin-x64.tar.gz` (Intel). libusb is built in. Download only the one for your Mac, so the wildcard below matches a single file.
+macOS: `s32-*-darwin-arm64.tar.gz` (Apple Silicon) or `s32-*-darwin-x64.tar.gz` (Intel). Both need macOS 11 or newer. libusb is built in. Download only the one for your Mac, so the wildcard below matches a single file.
 
 ```bash
 tar xf s32-*-darwin-*.tar.gz
@@ -88,7 +88,7 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-Windows: unzip `s32-*-windows-x64.zip` into a folder of its own and put that folder on your `PATH`. Keep the DLLs from the zip next to `s32.exe`.
+Windows: unzip `s32-*-windows-x64.zip` into a folder of its own and put that folder on your `PATH`. Keep `libusb-1.0.dll` from the zip next to `s32.exe`.
 
 The install folder belongs to the s32 CLI. The one-line installer replaces the whole folder on an upgrade, so it refuses (`has other files`, changing nothing) when the folder holds anything that is not part of the s32 CLI: a file from the release zip, or a file listed in the `.s32-install` list that an earlier one-line install wrote. A manual install does not write that list, so do not unzip into a shared folder such as your `bin` folder. Move the s32 CLI to an empty folder, or to the default `%LOCALAPPDATA%\Programs\s32`, before you run the one-line installer.
 

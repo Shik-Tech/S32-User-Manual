@@ -25,6 +25,8 @@ Every reply carries the command and `seq` of the request it answers. Match both.
 
 Two statuses come from the rules, not from errors: `Forbidden` (that action is panel-only) and `TooMany` (changes sent faster than the S32 takes them; wait and retry).
 
+Storing a project names why it was refused: `StorageFull` (no room), `StorageFragmented` (room, but split into small gaps; compact storage), `ProjectListFull` (256 projects), `StorageHeld` (the open project's unsaved changes hold the space; save it), `CardNotFormatted` (the microSD card has no file system). `NoSpace` is memory, an oversize record or a full table of the open project. `StorageError` is a real fault. The numbers and the full list are in the [editor USB API](https://github.com/Shik-Tech/S32-Firmware/blob/main/docs/api/web-editor-usb-api.md). Boards before firmware 1.1.9 answer `NoSpace` or `StorageError` for all of these.
+
 ## Discovering the device
 
 ```bash

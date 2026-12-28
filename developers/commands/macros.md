@@ -44,7 +44,7 @@ s32 --loopback knobmap copy 4 10
 | `min` / `max` | Range. 7-bit modes: `0`–`127`. `cc14`, `nrpn`, `rpn`, `pitch-bend`, `sysex`: `0`–`16383`. `mode=rack` and `target=rack-bypass`: `0`–`1`. `target=snapshot-slot`: `1`–`32`. `target=morph-amount`: `0`–`16383`. `mode=s32-lfo`: the setting's range (`enabled`, `sync`, `rate`, `depth` `0`–`1`; `wave` `1`–`17`; `phase` `0`–`360`; `offset` `-1`–`1`). `mode=device`: the parameter's range, except a time that changes with SYNC (see below) |
 | `invert` | `on` / `off` |
 | `outputs` | `none`, `usb`, `out1`, `out2`, or a `+` mix such as `usb+out1` |
-| `pickup` | `on` / `off` |
+| `pickup` | `on` / `off`. `on` only where the panel shows **PICKUP**; elsewhere refused, and the S32 keeps it off |
 | `in` | IN SNAPSHOT, `yes` / `no` |
 | `rack` / `device` / `param` | `mode=device`: rack and device ids from `rack list` / `device list`, and a parameter name (`bypass`, `rate`, `gate`, …) or number from `schema`. `mode=rack`: the rack id from `rack list`; without `rack=` no rack is set. `param` can only be `bypass` |
 | `sub` | `mode=device` on a Step Seq step: the step, `1`–`16`, or `none` |

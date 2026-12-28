@@ -68,9 +68,16 @@ Other screens (editors, text entry, the add-device list) stay on the panel. Rena
 
 `screen png FILE.png` saves what the screen shows as a PNG.
 
+`screen stream DIR [MS] [fps=N]` records the screen as a PNG sequence, for filming. `DIR` is an existing folder and `MS` how long to record in milliseconds, 1–3600000 (default 10000); `fps=N` sets the rate, 1–120 (default 30). It writes `DIR/frame_00000.png` … plus `DIR/frames.csv` (`frame,ms,frameSeq`), constant-rate, with the same PNG look as `screen png`. Ctrl-C stops early and still writes the frames, from the first screen read onwards. The recording reads the S32's screen stream and changes nothing on it; it stops streaming when it ends. A `DIR` that is missing, or a file instead of a folder, or an `MS` outside its range, is an error and records nothing.
+
+```bash
+mkdir -p take1
+s32 --loopback screen stream take1 1000 fps=60
+```
+
 ## Events
 
-`watch [MS]` prints events for `MS` milliseconds (default 5000), including any queued by earlier commands in the same run. On `--usb`, turn a knob while it runs to see it, or change a Step Seq step on the panel: `EVT_STEPSEQ_PATTERN_CHANGED rack=1 device=2` says the editor should re-read that pattern.
+`watch [MS]` prints events for `MS` milliseconds (default 5000), including any queued by earlier commands in the same run. On `--usb`, turn a knob while it runs to see it, or change a Step Seq step on the panel: `EVT_STEPSEQ_PATTERN_CHANGED rack=1 device=2` says the editor should re-read that pattern. A snapshot store, recall or delete prints `EVT_SNAPSHOT_CHANGED part=knobs slot=1 action=recalled active=1 occupied=3`: the bank, the slot (counted from 1), what happened, the bank's active slot and how many slots are filled.
 
 ## JSON
 
